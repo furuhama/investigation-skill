@@ -1,0 +1,37 @@
+{
+  "question": "Are cancelled contracts billed?",
+  "generated_at": "2099-01-01T00:00:00+09:00",
+  "repo_root": "@FIXTURE_REPO@",
+  "evidence": [
+    {
+      "id": "E1",
+      "role": "Branch deciding billing",
+      "file": "../../../validate.py",
+      "start_line": 105,
+      "end_line": 110,
+      "symbol": "resolveBillingState",
+      "importance": "core",
+      "why": "The only branch that returns free for cancelled contracts"
+    },
+    {
+      "id": "E2",
+      "role": "Contracts table schema",
+      "file": "db/schema.sql",
+      "start_line": 1,
+      "end_line": 5,
+      "symbol": "contracts",
+      "importance": "core",
+      "why": "status is NOT NULL, so no contract lacks a status"
+    },
+    {
+      "id": "E3",
+      "role": "Contract type",
+      "file": "src/billing/state.ts",
+      "start_line": 2,
+      "end_line": 2,
+      "symbol": "Contract",
+      "importance": "supporting",
+      "why": "trialEnds is optional"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "question": "Are cancelled contracts billed?",
+  "generated_at": "2099-01-01T00:00:00+09:00",
+  "repo_root": "@FIXTURE_REPO@",
+  "evidence": [
+    {
+      "id": "E1",
+      "role": "Branch deciding billing",
+      "file": "src/billing/state.ts",
+      "start_line": 105,
+      "end_line": 110,
+      "symbol": "resolveBillingState",
+      "importance": "core",
+      "why": "The only branch that returns free for cancelled contracts"
+    },
+    {
+      "id": "E2",
+      "role": "Branch deciding billing",
+      "file": "src/billing/state.ts",
+      "start_line": 105,
+      "end_line": 110,
+      "symbol": "resolveBillingState",
+      "importance": "core",
+      "why": "The only branch that returns free for cancelled contracts"
+    },
+    {
+      "id": "E3",
+      "role": "Branch deciding billing",
+      "file": "src/billing/state.ts",
+      "start_line": 105,
+      "end_line": 110,
+      "symbol": "resolveBillingState",
+      "importance": "core",
+      "why": "The only branch that returns free for cancelled contracts"
+    },
+    {
+      "id": "E4",
+      "role": "Branch deciding billing",
+      "file": "src/billing/state.ts",
+      "start_line": 105,
+      "end_line": 110,
+      "symbol": "resolveBillingState",
+      "importance": "core",
+      "why": "The only branch that returns free for cancelled contracts"
+    },
+    {
+      "id": "E5",
+      "role": "Branch deciding billing",
+      "file": "src/billing/state.ts",
+      "start_line": 105,
+      "end_line": 110,
+      "symbol": "resolveBillingState",
+      "importance": "core",
+      "why": "The only branch that returns free for cancelled contracts"
+    },
+    {
+      "id": "E6",
+      "role": "Branch deciding billing",
+      "file": "src/billing/state.ts",
+      "start_line": 105,
+      "end_line": 110,
+      "symbol": "resolveBillingState",
+      "importance": "core",
+      "why": "The only branch that returns free for cancelled contracts"
+    },
+    {
+      "id": "E7",
+      "role": "Branch deciding billing",
+      "file": "src/billing/state.ts",
+      "start_line": 105,
+      "end_line": 110,
+      "symbol": "resolveBillingState",
+      "importance": "core",
+      "why": "The only branch that returns free for cancelled contracts"
+    },
+    {
+      "id": "E8",
+      "role": "Branch deciding billing",
+      "file": "src/billing/state.ts",
+      "start_line": 105,
+      "end_line": 110,
+      "symbol": "resolveBillingState",
+      "importance": "core",
+      "why": "The only branch that returns free for cancelled contracts"
+    },
+    {
+      "id": "E9",
+      "role": "Branch deciding billing",
+      "file": "src/billing/state.ts",
+      "start_line": 105,
+      "end_line": 110,
+      "symbol": "resolveBillingState",
+      "importance": "core",
+      "why": "The only branch that returns free for cancelled contracts"
+    }
+  ]
+}
