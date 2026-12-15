@@ -33,7 +33,7 @@ tmux and zellij backends are included but **untested**. Anywhere else, the scrip
 ## Install
 
 ```sh
-git clone https://github.com/<owner>/investigation-skill.git
+git clone https://github.com/furuhama/investigation-skill.git
 ln -s "$PWD/investigation-skill" ~/.claude/skills/investigation
 ```
 
