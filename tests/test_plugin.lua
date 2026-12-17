@@ -38,7 +38,9 @@ check(vim.t.evidence_id == "E1", "starts on the first core tab")
 check(vim.api.nvim_win_get_cursor(0)[1] == 105, "cursor on E1's start_line")
 check(vim.api.nvim_buf_get_name(0):match("state%.ts$") ~= nil, "buffer keeps its real file name")
 local tl = et.tabline()
-check(tl:find("E1 Branch deciding billing", 1, true) ~= nil, "tabline shows 'E1 <role>'")
+check(tl:find("E1 state.ts", 1, true) ~= nil, "tabline shows 'E1 <file name>'")
+check(tl:find("E2 schema.sql", 1, true) ~= nil, "tabline shows 'E2 <file name>'")
+check(tl:find("Branch deciding billing", 1, true) == nil, "tabline does not show the role")
 check(tl:find("schema.sql", 1, true) ~= nil, "the user's tab shows its file name")
 local hl
 for _, m in ipairs(vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { details = true })) do

@@ -1,4 +1,4 @@
--- evidence_tabs: open the core items of an evidence manifest as tabs titled by role.
+-- evidence_tabs: open the core items of an evidence manifest as tabs titled by id and file name.
 --
 --   require('evidence_tabs').open('/path/to/manifest.json')
 --   :EvidenceOpen {path} / :EvidenceReload / :EvidenceClose / :EvidenceGo {E#} / :EvidenceList
@@ -70,20 +70,72 @@ local function read_manifest(path)
 end
 
 ---------------------------------------------------------------------------
--- tabline: evidence tabs show "E1 role"; other tabs show the buffer name as usual
+-- tabline: evidence tabs show "E1 state.ts"; other tabs show the buffer name as usual
 ---------------------------------------------------------------------------
+local function evidence_tabs()
+  local tabs = {}
+  for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
+    local ok, eid = pcall(vim.api.nvim_tabpage_get_var, tab, "evidence_id")
+    if ok then
+      tabs[#tabs + 1] = { tab = tab, id = eid }
+    end
+  end
+  return tabs
+end
+
+local LABEL_MAX_WIDTH = 20 -- display columns for one evidence tab label
+
+-- Truncate to a display width, ending with "…" when cut.
+local function truncate(s, width)
+  if vim.fn.strdisplaywidth(s) <= width then
+    return s
+  end
+  local out, n = "", vim.fn.strchars(s)
+  for i = 0, n - 1 do
+    local ch = vim.fn.strcharpart(s, i, 1)
+    if vim.fn.strdisplaywidth(out .. ch) > width - 1 then
+      break
+    end
+    out = out .. ch
+  end
+  return out .. "…"
+end
+
+-- File name of an evidence item; the parent directory is added when basenames collide.
+local function file_label(e, counts)
+  local base = vim.fn.fnamemodify(e.file, ":t")
+  if (counts[base] or 0) > 1 then
+    local parent = vim.fn.fnamemodify(e.file, ":h:t")
+    if parent ~= "" and parent ~= "." then
+      return parent .. "/" .. base
+    end
+  end
+  return base
+end
+
 function M.tabline()
   local parts = {}
   local current = vim.api.nvim_get_current_tabpage()
+  local counts = {}
+  for _, t in ipairs(evidence_tabs()) do
+    local e = state.by_id[t.id]
+    if e then
+      local base = vim.fn.fnamemodify(e.file, ":t")
+      counts[base] = (counts[base] or 0) + 1
+    end
+  end
   for i, tab in ipairs(vim.api.nvim_list_tabpages()) do
     local hl = tab == current and "%#TabLineSel#" or "%#TabLine#"
     local ok, eid = pcall(vim.api.nvim_tabpage_get_var, tab, "evidence_id")
     local label
     if ok then
       local e = state.by_id[eid]
-      label = e and (e.id .. " " .. e.role) or eid
-      if e and e._warn then
-        label = label .. " ⚠"
+      if e then
+        local warn = e._warn and " ⚠" or ""
+        local prefix = e.id .. " "
+        label = prefix .. truncate(file_label(e, counts), LABEL_MAX_WIDTH - vim.fn.strdisplaywidth(prefix .. warn)) .. warn
+      else
+        label = eid
       end
     else
       local win = vim.api.nvim_tabpage_get_win(tab)
@@ -116,17 +168,6 @@ end
 ---------------------------------------------------------------------------
 -- Evidence tabs
 ---------------------------------------------------------------------------
-local function evidence_tabs()
-  local tabs = {}
-  for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
-    local ok, eid = pcall(vim.api.nvim_tabpage_get_var, tab, "evidence_id")
-    if ok then
-      tabs[#tabs + 1] = { tab = tab, id = eid }
-    end
-  end
-  return tabs
-end
-
 -- Re-locate the range from the symbol. Returns start, end, warning (or nil).
 local function resolve_range(lines, e)
   local nlines = #lines

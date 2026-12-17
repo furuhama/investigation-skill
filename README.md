@@ -6,13 +6,13 @@ When you ask Claude Code how something in a codebase works, this skill makes it:
 
 1. answer in six fixed sections — **conclusion** (with confidence), **evidence** (`[E1]`, `[E2]`, ...), **verified scope**, **unverified scope** (never left blank), **counter-evidence check** (at least three cases actually searched), and **assumptions outside the code**;
 2. write an *evidence manifest* listing the exact lines it relied on;
-3. open those lines in a Neovim pane beside it — one tab per piece of evidence, titled by what it proves (`E1 Branch deciding billing`), with the range highlighted and the reason shown.
+3. open those lines in a Neovim pane beside it — one tab per piece of evidence, titled by evidence ID and file name (`E1 state.ts`), with the range highlighted and what it proves shown in a winbar.
 
 You read the answer and flip through the tabs to check each claim against the code, instead of taking the conclusion on faith.
 
 ```
 ┌───────────────────────────────┬────────────────────────────────────────────┐
-│ Claude Code                   │  E1 Branch deciding billing │ E2 ... │ ...  │
+│ Claude Code                   │  E1 state.ts │ E2 schema.sql │ ...        │
 │                               │  E1 Branch deciding billing  L105-110  ... │
 │ ## Conclusion                 │  105 export function resolveBillingState(  │
 │ No (confidence: high) ...     │  106   if (c.status === 'cancelled') ...   │

@@ -50,7 +50,7 @@ Never write it inside the repository being investigated.
 
 - `generated_at`: get it with `python3 -c 'import datetime;print(datetime.datetime.now().astimezone().isoformat(timespec="seconds"))'`.
 - `id`: `E1`, `E2`, ... matching the `[E1]` markers in the answer. List core first, most important first (this is the tab order).
-- `role`: the tab title. Say what it proves, not the file name. At most about 40 columns (20 full-width characters).
+- `role`: a short label of what this location proves (shown in the winbar and the supporting list, not in the tab title; the tab shows `E1 <file name>`). At most about 40 columns (20 full-width characters).
 - `file`: path relative to `repo_root`.
 - `symbol`: always include it when one exists (used to re-locate the range if lines shift).
 - `importance`: `core` (the heart of the conclusion, max 8) or `supporting` (context and corroboration, max 12).
@@ -82,8 +82,8 @@ Always write these six sections, in this order, with headings in the user's lang
 <answer to the question> (confidence: high / medium / low — one-line reason)
 
 ## Evidence
-- <fact> [E1]
-- <fact> [E2][E3]
+- <fact> [E1] (`state.ts:105-110`)
+- <fact> [E2][E3] (`schema.sql:1-5`, `state.ts:2`)
 
 ## Verified scope
 - <what was actually checked in code, config, or data>
@@ -101,6 +101,6 @@ Always write these six sections, in this order, with headings in the user's lang
   — if it breaks: <how the conclusion changes>
 ```
 
-- Every evidence bullet carries evidence IDs that match the manifest `id`s.
+- Every evidence bullet carries evidence IDs that match the manifest `id`s, followed by the file name (basename) and line range of each, so the reader can match the bullet to the Neovim tab (`E1 state.ts`).
 - Confidence: high = searched for counter-evidence and found none, and outside assumptions are weak / medium = an assumption or unverified area could change the conclusion / low = the core part is unverified.
 - End with one line: "In the evidence pane, `:EvidenceGo E2` jumps to a tab and `:EvidenceList` shows supporting evidence."
