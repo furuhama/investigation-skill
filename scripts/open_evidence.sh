@@ -97,6 +97,26 @@ if ! python3 "$SCRIPT_DIR/validate_manifest.py" "$MANIFEST"; then
 fi
 REPO_ROOT="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["repo_root"])' "$MANIFEST")"
 
+# ---------------------------------------------------------------- stale Neovim
+# Closing the pane in Rex can leave its Neovim running, still answering on the socket.
+# Reloading it would show nothing, so quit it and open a fresh pane below.
+stop_stale_nvim() {
+  local pid
+  pid="$(nvim --server "$SOCK" --remote-expr 'getpid()' 2>/dev/null || true)"
+  nvim --server "$SOCK" --remote-expr "execute('qa!')" >/dev/null 2>&1 || true
+  for _ in $(seq 1 30); do sock_alive || break; sleep 0.1; done
+  if sock_alive && [[ "$pid" =~ ^[0-9]+$ ]]; then
+    kill -TERM "$pid" 2>/dev/null || true
+    for _ in $(seq 1 30); do sock_alive || break; sleep 0.1; done
+  fi
+  sock_alive && die 4 "a leftover evidence Neovim (pid ${pid:-unknown}) did not exit; stop it and run again"
+  echo "stopped a leftover evidence Neovim whose pane was closed (pid ${pid:-unknown})"
+}
+
+if [[ "$BACKEND" == rex ]] && sock_alive && ! rex block inspect "$PANE_LABEL" >/dev/null 2>&1; then
+  stop_stale_nvim
+fi
+
 # ---------------------------------------------------------------- reuse
 if sock_alive; then
   remote_call "require('evidence_tabs').open(a[2])" "$MANIFEST" >/dev/null \

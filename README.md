@@ -74,7 +74,7 @@ tests/                           fixtures and tests
 
 - **Manifest** (`~/.local/state/evidence-tabs/manifests/*.json`): question, `repo_root`, and up to 8 `core` + 12 `supporting` items, each with `id`, `role`, `file`, `start_line`/`end_line` (≤ 30 lines), `symbol`, and `why`. See `SKILL.md` for the schema.
 - **Validation** rejects missing files, out-of-range lines, ranges over 30 lines, too many items, paths outside `repo_root`, and symbols that are not near the given lines. It warns when a file changed after the manifest was written.
-- **One pane per Rex session.** The pane is labeled `evidence`; its Neovim listens on `~/.local/state/evidence-tabs/nvim-<session>.sock`, and later runs reload it over RPC instead of opening another pane. No keystrokes are sent, so Neovim's mode does not matter.
+- **One pane per Rex session.** The pane is labeled `evidence`; its Neovim listens on `~/.local/state/evidence-tabs/nvim-<session>.sock`, and later runs reload it over RPC instead of opening another pane. No keystrokes are sent, so Neovim's mode does not matter. If the pane was closed but its Neovim kept running, the next run quits that Neovim and opens a fresh pane.
 - **Non-destructive.** Buffer names are never changed (tab titles come from the tabline), highlights use a dedicated extmark namespace, and notes go in window-local winbars. Closing restores your `tabline` and unloads only the buffers the plugin loaded.
 - **Shifted lines.** If `symbol` is not near the given lines, the plugin moves to the nearest occurrence in the file and marks the tab with ⚠. If it cannot find it at all, the tab stays open with a warning.
 
